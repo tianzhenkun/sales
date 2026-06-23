@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1180" viewBox="0 0 1760 1180">
+  <defs>
+    <style>
+      .bg { fill: #f6f7f9; }
+      .title { font: 700 44px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17202a; }
+      .subtitle { font: 400 23px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #59636f; }
+      .section { font: 700 25px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17202a; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #17202a; }
+      .body { font: 400 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3e4a56; }
+      .small { font: 400 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #66717d; }
+      .tag { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #374151; }
+      .box { fill: #ffffff; stroke: #d4dce5; stroke-width: 2; rx: 18; }
+      .api { fill: #eef4ff; stroke: #4f7bd9; stroke-width: 2.4; rx: 18; }
+      .svc { fill: #ecfdf5; stroke: #34a853; stroke-width: 2.4; rx: 18; }
+      .db { fill: #fff7ed; stroke: #d9872c; stroke-width: 2.4; rx: 18; }
+      .guard { fill: #f2ecff; stroke: #7c5fd6; stroke-width: 2.4; rx: 18; }
+      .external { fill: #fef2f2; stroke: #dc6b6b; stroke-width: 2.4; rx: 18; }
+      .test { fill: #eaf7f7; stroke: #2b9ca3; stroke-width: 2.4; rx: 18; }
+      .notyet { fill: #eef0f3; stroke: #c3cad3; stroke-width: 2; rx: 18; }
+      .arrow { stroke: #5a6570; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .soft { stroke: #8d98a4; stroke-width: 3; fill: none; marker-end: url(#soft-arrow); stroke-dasharray: 8 8; }
+      .return { stroke: #6b7280; stroke-width: 3; fill: none; marker-end: url(#soft-arrow); }
+      .line { stroke: #d4dce5; stroke-width: 2; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5a6570"/>
+    </marker>
+    <marker id="soft-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d98a4"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1760" height="1180"/>
+
+  <text class="title" x="72" y="80">当前已实现架构逻辑图：Sales ICP + Search Context + Search Run Report</text>
+  <text class="subtitle" x="74" y="120">当前系统完成 ICP Builder、Search Context Preview、离线搜索运行报告 Preview；尚未实现真实搜索执行、结果入库、审核导出。</text>
+
+  <rect class="box" x="72" y="170" width="280" height="230"/>
+  <text class="tag" x="104" y="208">用户入口</text>
+  <text class="label" x="104" y="248">新脚手架 module_sales 接口</text>
+  <text class="body" x="104" y="286">输入自然语言需求</text>
+  <text class="body" x="104" y="320">展示 ICP 三类字段</text>
+  <text class="body" x="104" y="354">补充启动项</text>
+  <text class="small" x="104" y="384">页面会把补充 evidence 加入 required</text>
+
+  <rect class="api" x="430" y="154" width="360" height="112"/>
+  <text class="tag" x="462" y="192">API</text>
+  <text class="label" x="462" y="228">POST /sales/tasks/parse</text>
+  <text class="small" x="462" y="252">创建任务并解析自然语言</text>
+
+  <rect class="api" x="430" y="304" width="360" height="112"/>
+  <text class="tag" x="462" y="342">API</text>
+  <text class="label" x="462" y="378">POST /sales/tasks/{task_id}/continue</text>
+  <text class="small" x="462" y="402">补充启动信息并重新归一化 ICP</text>
+
+  <rect class="api" x="430" y="454" width="360" height="112"/>
+  <text class="tag" x="462" y="492">API</text>
+  <text class="label" x="462" y="528">GET task / GET policy</text>
+  <text class="small" x="462" y="552">读取任务结果和默认策略说明</text>
+
+  <path class="arrow" d="M 362 226 L 418 214"/>
+  <path class="arrow" d="M 362 324 L 418 354"/>
+  <path class="return" d="M 430 520 C 320 566 220 548 176 410"/>
+
+  <rect class="svc" x="868" y="140" width="360" height="150"/>
+  <text class="tag" x="900" y="178">Service</text>
+  <text class="label" x="900" y="216">create_task_from_prompt</text>
+  <text class="body" x="900" y="254">调用 DeepSeek 解析</text>
+  <text class="small" x="900" y="276">失败直接暴露，不使用规则 fallback</text>
+
+  <rect class="external" x="1326" y="140" width="340" height="150"/>
+  <text class="tag" x="1358" y="178">外部模型</text>
+  <text class="label" x="1358" y="216">DeepSeek chat</text>
+  <text class="body" x="1358" y="254">输出 taskName / startupChecks / icp</text>
+  <text class="small" x="1358" y="276">temperature 0.1，JSON object</text>
+
+  <path class="arrow" d="M 802 210 L 856 210"/>
+  <path class="arrow" d="M 1238 210 L 1314 210"/>
+  <path class="return" d="M 1326 262 C 1268 318 1198 322 1152 292"/>
+
+  <rect class="guard" x="868" y="342" width="360" height="198"/>
+  <text class="tag" x="900" y="380">结构守门</text>
+  <text class="label" x="900" y="418">normalize_icp_content</text>
+  <text class="body" x="900" y="456">保留三类数组，并生成 requirements</text>
+  <text class="body" x="900" y="490">去空、去重、字段隔离</text>
+  <text class="small" x="900" y="522">product_or_service evidence 必须进 required</text>
+
+  <rect class="guard" x="868" y="580" width="360" height="178"/>
+  <text class="tag" x="900" y="618">启动校验</text>
+  <text class="label" x="900" y="656">startup_feedback</text>
+  <text class="body" x="900" y="694">当前唯一硬启动项：</text>
+  <text class="body" x="900" y="728">产品 / 服务 / 品类 / 行业</text>
+  <text class="small" x="900" y="750">市场、客户类型、角色不是启动必填</text>
+
+  <path class="arrow" d="M 1048 300 L 1048 330"/>
+  <path class="arrow" d="M 1048 548 L 1048 568"/>
+
+  <rect class="svc" x="430" y="620" width="360" height="158"/>
+  <text class="tag" x="462" y="658">Service</text>
+  <text class="label" x="462" y="696">continue_task 加固点</text>
+  <text class="body" x="462" y="734">后端合并 icp_content + startupChecks</text>
+  <text class="small" x="462" y="760">避免绕过前端导致核心产品丢失</text>
+
+  <path class="arrow" d="M 610 428 L 610 608"/>
+  <path class="arrow" d="M 802 700 L 856 686"/>
+
+  <rect class="db" x="1326" y="382" width="340" height="154"/>
+  <text class="tag" x="1358" y="420">Database</text>
+  <text class="label" x="1358" y="458">sales_task</text>
+  <text class="body" x="1358" y="496">raw_prompt / status</text>
+  <text class="small" x="1358" y="520">startup_feedback 独立保存，不进 ICP</text>
+
+  <rect class="db" x="1326" y="596" width="340" height="154"/>
+  <text class="tag" x="1358" y="634">Database</text>
+  <text class="label" x="1358" y="672">sales_task_icp</text>
+  <text class="body" x="1358" y="710">icp_content JSON 字符串</text>
+  <text class="small" x="1358" y="734">required / excluded / preferred + requirements</text>
+
+  <path class="arrow" d="M 1238 448 L 1314 454"/>
+  <path class="arrow" d="M 1238 664 L 1314 668"/>
+  <path class="arrow" d="M 1496 750 L 1496 760"/>
+
+  <rect class="svc" x="1326" y="766" width="340" height="70"/>
+  <text class="tag" x="1358" y="790">实时预览</text>
+  <text class="label" x="1358" y="813">Search Context + Run Report</text>
+  <text class="small" x="1358" y="830">items + steps/results/profiles/diagnostics，报告入库</text>
+
+  <rect class="test" x="72" y="846" width="500" height="174"/>
+  <text class="tag" x="104" y="884">验证</text>
+  <text class="label" x="104" y="922">pytest 结构测试</text>
+  <text class="body" x="104" y="960">20 passed</text>
+  <text class="small" x="104" y="992">覆盖 ICP、Search Context、Search Run Report</text>
+
+  <rect class="test" x="630" y="846" width="500" height="174"/>
+  <text class="tag" x="662" y="884">验证</text>
+  <text class="label" x="662" y="922">Search Context 离线验证</text>
+  <text class="body" x="662" y="960">100 passed / 0 failed</text>
+  <text class="small" x="662" y="992">20 个任务，100 条结果级 fixture</text>
+
+  <rect class="test" x="1188" y="846" width="478" height="174"/>
+  <text class="tag" x="1220" y="884">验证</text>
+  <text class="label" x="1220" y="922">Search Run Report 验证</text>
+  <text class="body" x="1220" y="960">100 passed / 0 failed</text>
+  <text class="small" x="1220" y="992">覆盖过程追踪、准入、诊断</text>
+
+  <line class="line" x1="72" y1="840" x2="1666" y2="840"/>
+
+  <rect class="notyet" x="72" y="1062" width="1594" height="72"/>
+  <text class="section" x="104" y="1106">边界外：尚未实现真实搜索 provider、搜索结果入库、候选审核、导出和真实人工效果评估。</text>
+
+  <path class="soft" d="M 1496 838 L 1496 844"/>
+</svg>

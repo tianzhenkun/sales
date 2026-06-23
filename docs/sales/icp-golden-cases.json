@@ -1,0 +1,752 @@
+[
+  {
+    "id": "G001",
+    "category": "完整需求-消费品",
+    "prompt": "我们做儿童益智玩具，想找德国和法国的进口商、批发商，不要维修店，最好有线下渠道。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["儿童益智玩具", "德国", "法国", "进口商", "批发商"],
+        "excluded": ["维修店"],
+        "preferred": ["有线下渠道"]
+      }
+    },
+    "notes": "典型完整需求，产品、市场、客户类型、排除、偏好都明确。"
+  },
+  {
+    "id": "G002",
+    "category": "区域组-不展开",
+    "prompt": "我们做电子消费类产品，想找东南亚的分销商，先不要纯亚马逊卖家。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["电子消费类产品", "东南亚", "分销商"],
+        "excluded": ["纯亚马逊卖家"],
+        "preferred": []
+      }
+    },
+    "notes": "东南亚是用户明确区域组，不在 ICP 阶段展开国家。"
+  },
+  {
+    "id": "G003",
+    "category": "多产品",
+    "prompt": "我们生产户外露营灯、庭院灯和便携电源配套照明，想找德国、法国的户外用品渠道客户。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["户外露营灯", "庭院灯", "便携电源配套照明", "德国", "法国", "户外用品渠道客户"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "多产品不压缩成单一品类。"
+  },
+  {
+    "id": "G004",
+    "category": "证据偏好",
+    "prompt": "我们做光伏支架，目标印度和英国的EPC、安装商，最好官网能看到项目案例。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["光伏支架", "印度", "英国", "EPC", "安装商"],
+        "excluded": [],
+        "preferred": ["官网", "项目案例"]
+      }
+    },
+    "notes": "官网项目案例是偏好，不是认证或硬条件。"
+  },
+  {
+    "id": "G005",
+    "category": "未指定市场",
+    "prompt": "我们做办公家具，想找进口商和批发商，不要二手家具店。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["办公家具", "进口商", "批发商"],
+        "excluded": ["二手家具店"],
+        "preferred": []
+      }
+    },
+    "notes": "目标市场不是硬启动项，未指定时走默认市场策略。"
+  },
+  {
+    "id": "G006",
+    "category": "缺产品",
+    "prompt": "帮我找德国和法国的进口商、分销商，最好是中大型公司。",
+    "expected": {
+      "canStart": false,
+      "missing": ["product_or_service"],
+      "icp_content": {
+        "required": ["德国", "法国", "进口商", "分销商"],
+        "excluded": [],
+        "preferred": ["中大型公司"]
+      }
+    },
+    "notes": "缺少产品/服务/行业时不能启动，但已明说的市场、客户类型、偏好仍保留。"
+  },
+  {
+    "id": "G007",
+    "category": "未指定客户类型",
+    "prompt": "我们做工业阀门，目标沙特和阿联酋。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["工业阀门", "沙特", "阿联酋"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "未指定客户类型不阻断，后续默认覆盖相关 B2B 客户类型。"
+  },
+  {
+    "id": "G008",
+    "category": "英文输入",
+    "prompt": "We manufacture stainless steel kitchen sinks and faucets. Target UAE and Saudi Arabia distributors, exclude repair shops.",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["stainless steel kitchen sinks", "faucets", "UAE", "Saudi Arabia", "distributors"],
+        "excluded": ["repair shops"],
+        "preferred": []
+      }
+    },
+    "notes": "英文原词保留，不强制翻译。"
+  },
+  {
+    "id": "G009",
+    "category": "主观不可执行表达",
+    "prompt": "我们做宠物用品，想找墨西哥的进口商，客户要靠谱一点。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["宠物用品", "墨西哥", "进口商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "靠谱一点是主观表达，不进入 required/preferred。"
+  },
+  {
+    "id": "G010",
+    "category": "排除区域",
+    "prompt": "我们做工业泵，想找印尼和越南的矿山设备客户，不找俄罗斯市场。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["工业泵", "印尼", "越南", "矿山设备客户"],
+        "excluded": ["俄罗斯市场"],
+        "preferred": []
+      }
+    },
+    "notes": "用户明确排除的市场进入 excluded。"
+  },
+  {
+    "id": "G011",
+    "category": "行业作为启动项",
+    "prompt": "我们服务跨境电商行业，想找美国和加拿大的品牌卖家。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["跨境电商行业", "美国", "加拿大", "品牌卖家"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "行业/业务方向可作为产品服务启动信息。"
+  },
+  {
+    "id": "G012",
+    "category": "服务型业务",
+    "prompt": "我们提供海外仓一件代发服务，想找英国和德国的跨境电商卖家。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["海外仓一件代发服务", "英国", "德国", "跨境电商卖家"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "服务也属于 product_or_service。"
+  },
+  {
+    "id": "G013",
+    "category": "只说产品",
+    "prompt": "我们做宠物智能饮水机。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["宠物智能饮水机"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "只要有产品就可启动，市场和客户类型走默认策略。"
+  },
+  {
+    "id": "G014",
+    "category": "纯泛需求",
+    "prompt": "帮我找一些海外客户。",
+    "expected": {
+      "canStart": false,
+      "missing": ["product_or_service"],
+      "icp_content": {
+        "required": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "没有产品、服务、行业或业务方向，不能启动；海外客户是泛化对象，不作为有效搜索约束。"
+  },
+  {
+    "id": "G015",
+    "category": "模糊产品",
+    "prompt": "我们有一些产品，帮我找欧洲买家。",
+    "expected": {
+      "canStart": false,
+      "missing": ["product_or_service"],
+      "icp_content": {
+        "required": ["欧洲"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "一些产品不是可执行产品信息；买家是泛化对象，不作为有效搜索约束。"
+  },
+  {
+    "id": "G016",
+    "category": "否定加肯定",
+    "prompt": "我们做宠物食品，找日本进口商，不要宠物美容店，要食品渠道。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["宠物食品", "日本", "进口商", "食品渠道"],
+        "excluded": ["宠物美容店"],
+        "preferred": []
+      }
+    },
+    "notes": "否定和肯定条件都要分别保留。"
+  },
+  {
+    "id": "G017",
+    "category": "只排除来源噪声",
+    "prompt": "我们做净水器滤芯，目标美国客户，不要招聘网站和新闻站。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["净水器滤芯", "美国"],
+        "excluded": ["招聘网站", "新闻站"],
+        "preferred": []
+      }
+    },
+    "notes": "搜索噪声进入 excluded。"
+  },
+  {
+    "id": "G018",
+    "category": "认证硬条件",
+    "prompt": "我们做医用手套，找欧盟进口商，必须有CE相关经验。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["医用手套", "欧盟", "进口商", "CE相关经验"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "必须有认证经验是硬条件。"
+  },
+  {
+    "id": "G019",
+    "category": "认证偏好",
+    "prompt": "我们做食品包装袋，想找澳大利亚的进口商，最好有FDA或BRC经验。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["食品包装袋", "澳大利亚", "进口商"],
+        "excluded": [],
+        "preferred": ["FDA", "BRC经验"]
+      }
+    },
+    "notes": "最好有的认证经验是偏好。"
+  },
+  {
+    "id": "G020",
+    "category": "联系人角色明确",
+    "prompt": "我们做酒店布草，想找中东酒店集团，优先能找到采购负责人。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["酒店布草", "中东", "酒店集团"],
+        "excluded": [],
+        "preferred": ["采购负责人"]
+      }
+    },
+    "notes": "联系人角色是用户偏好，进入 preferred。"
+  },
+  {
+    "id": "G021",
+    "category": "公司规模偏好",
+    "prompt": "我们做商用咖啡机，找法国餐饮设备分销商，最好是中大型公司。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["商用咖啡机", "法国", "餐饮设备分销商"],
+        "excluded": [],
+        "preferred": ["中大型公司"]
+      }
+    },
+    "notes": "公司规模没有必须字样时作为偏好。"
+  },
+  {
+    "id": "G022",
+    "category": "公司规模硬条件",
+    "prompt": "我们做仓储货架，只找员工规模100人以上的美国系统集成商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["仓储货架", "员工规模100人以上", "美国", "系统集成商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "只找表示硬条件。"
+  },
+  {
+    "id": "G023",
+    "category": "渠道偏好",
+    "prompt": "我们做瑜伽垫，想找加拿大批发商，优先有线下零售渠道。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["瑜伽垫", "加拿大", "批发商"],
+        "excluded": [],
+        "preferred": ["线下零售渠道"]
+      }
+    },
+    "notes": "优先表达偏好。"
+  },
+  {
+    "id": "G024",
+    "category": "渠道硬条件",
+    "prompt": "我们做手机壳，只找有线下门店的日本零售商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["手机壳", "有线下门店", "日本", "零售商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "只找表示线下门店是硬条件。"
+  },
+  {
+    "id": "G025",
+    "category": "多区域",
+    "prompt": "我们做太阳能路灯，想找非洲和中东的工程承包商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["太阳能路灯", "非洲", "中东", "工程承包商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "区域组保留，不展开国家。"
+  },
+  {
+    "id": "G026",
+    "category": "经济区域",
+    "prompt": "我们做冷链设备，目标欧盟的食品物流公司。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["冷链设备", "欧盟", "食品物流公司"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "欧盟作为市场范围保留。"
+  },
+  {
+    "id": "G027",
+    "category": "不展开区域组",
+    "prompt": "我们做母婴用品，找拉美分销商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["母婴用品", "拉美", "分销商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "拉美不在 ICP 阶段展开为国家。"
+  },
+  {
+    "id": "G028",
+    "category": "中英混合",
+    "prompt": "We sell pet grooming tools，想找德国和荷兰的distributors，不要training schools。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["pet grooming tools", "德国", "荷兰", "distributors"],
+        "excluded": ["training schools"],
+        "preferred": []
+      }
+    },
+    "notes": "中英混合保留原始表达。"
+  },
+  {
+    "id": "G029",
+    "category": "英文缺产品",
+    "prompt": "Find importers in Germany and France, preferably medium-sized companies.",
+    "expected": {
+      "canStart": false,
+      "missing": ["product_or_service"],
+      "icp_content": {
+        "required": ["Germany", "France", "importers"],
+        "excluded": [],
+        "preferred": ["medium-sized companies"]
+      }
+    },
+    "notes": "英文缺产品同样不能启动。"
+  },
+  {
+    "id": "G030",
+    "category": "英文只说产品",
+    "prompt": "We manufacture portable power stations.",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["portable power stations"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "英文产品可作为启动项。"
+  },
+  {
+    "id": "G031",
+    "category": "排除客户类型",
+    "prompt": "我们做汽配件，找美国批发商，不要只做二手拆车件的公司。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["汽配件", "美国", "批发商"],
+        "excluded": ["只做二手拆车件的公司"],
+        "preferred": []
+      }
+    },
+    "notes": "用户明确排除的客户类型/业务形态进入 excluded。"
+  },
+  {
+    "id": "G032",
+    "category": "排除平台",
+    "prompt": "我们做家居收纳用品，目标英国分销商，不要纯eBay卖家。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["家居收纳用品", "英国", "分销商"],
+        "excluded": ["纯eBay卖家"],
+        "preferred": []
+      }
+    },
+    "notes": "排除特定平台卖家。"
+  },
+  {
+    "id": "G033",
+    "category": "明确不要小客户",
+    "prompt": "我们做工业机器人配件，找韩国制造商，不要小作坊。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["工业机器人配件", "韩国", "制造商"],
+        "excluded": ["小作坊"],
+        "preferred": []
+      }
+    },
+    "notes": "小作坊是排除条件。"
+  },
+  {
+    "id": "G034",
+    "category": "产品应用场景",
+    "prompt": "我们做防水连接器，想找欧洲新能源汽车充电桩厂商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["防水连接器", "欧洲", "新能源汽车充电桩厂商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "应用场景可保留在 required。"
+  },
+  {
+    "id": "G035",
+    "category": "行业客户",
+    "prompt": "我们做实验室耗材，目标新加坡和马来西亚的科研机构和实验室供应商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["实验室耗材", "新加坡", "马来西亚", "科研机构", "实验室供应商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "组织类型不局限于传统经销商。"
+  },
+  {
+    "id": "G036",
+    "category": "B2B服务",
+    "prompt": "我们提供SaaS客服系统，想找日本和韩国的电商企业。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["SaaS客服系统", "日本", "韩国", "电商企业"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "软件服务也属于产品/服务。"
+  },
+  {
+    "id": "G037",
+    "category": "多个客户类型",
+    "prompt": "我们做商用照明，找澳大利亚进口商、工程商和照明设计公司。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["商用照明", "澳大利亚", "进口商", "工程商", "照明设计公司"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "多个客户类型都应保留。"
+  },
+  {
+    "id": "G038",
+    "category": "品牌商目标",
+    "prompt": "我们做OEM化妆刷，想找美国美妆品牌商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["OEM化妆刷", "美国", "美妆品牌商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "品牌商是明确客户类型。"
+  },
+  {
+    "id": "G039",
+    "category": "终端企业目标",
+    "prompt": "我们做商用洗地机，想找德国大型物业公司和清洁服务公司。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["商用洗地机", "德国", "大型物业公司", "清洁服务公司"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "终端使用方也是有效客户对象。"
+  },
+  {
+    "id": "G040",
+    "category": "不要个人用户",
+    "prompt": "我们做高端自行车配件，找欧洲经销商，不要个人车友论坛。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["高端自行车配件", "欧洲", "经销商"],
+        "excluded": ["个人车友论坛"],
+        "preferred": []
+      }
+    },
+    "notes": "排除个人/论坛类噪声。"
+  },
+  {
+    "id": "G041",
+    "category": "长句多条件",
+    "prompt": "我们是做商用空气净化设备的厂家，主要想开发越南、泰国和印尼的学校、医院和办公楼工程商，不要只做家用小电器的零售店，最好官网上能看到工程案例。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["商用空气净化设备", "越南", "泰国", "印尼", "学校", "医院", "办公楼", "工程商"],
+        "excluded": ["只做家用小电器的零售店"],
+        "preferred": ["官网", "工程案例"]
+      }
+    },
+    "notes": "长句中需要保留多市场、多场景、排除、偏好。"
+  },
+  {
+    "id": "G042",
+    "category": "复杂排除",
+    "prompt": "我们做儿童安全座椅，找欧洲进口商，不要二手交易平台、维修站和测评媒体。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["儿童安全座椅", "欧洲", "进口商"],
+        "excluded": ["二手交易平台", "维修站", "测评媒体"],
+        "preferred": []
+      }
+    },
+    "notes": "多个排除对象都应进入 excluded。"
+  },
+  {
+    "id": "G043",
+    "category": "质量表述不可执行",
+    "prompt": "我们做蓝牙音箱，目标美国客户，客户质量要高一点。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["蓝牙音箱", "美国"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "质量高一点是主观表达，不直接进入偏好。"
+  },
+  {
+    "id": "G044",
+    "category": "采购意愿不可执行",
+    "prompt": "我们做LED驱动电源，想找巴西客户，最好采购意愿强。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["LED驱动电源", "巴西"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "采购意愿强无法稳定作为搜索条件。"
+  },
+  {
+    "id": "G045",
+    "category": "联系方式偏好",
+    "prompt": "我们做滑雪护具，找加拿大零售商，优先有邮箱或LinkedIn联系人。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["滑雪护具", "加拿大", "零售商"],
+        "excluded": [],
+        "preferred": ["邮箱", "LinkedIn联系人"]
+      }
+    },
+    "notes": "联系方式是偏好。"
+  },
+  {
+    "id": "G046",
+    "category": "官网硬要求",
+    "prompt": "我们做工业皮带，只找有官网的土耳其分销商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["工业皮带", "有官网", "土耳其", "分销商"],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    "notes": "只找有官网是硬条件。"
+  },
+  {
+    "id": "G047",
+    "category": "官网偏好",
+    "prompt": "我们做花园工具，想找英国批发商，最好有官网。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["花园工具", "英国", "批发商"],
+        "excluded": [],
+        "preferred": ["有官网"]
+      }
+    },
+    "notes": "最好有官网是偏好。"
+  },
+  {
+    "id": "G048",
+    "category": "品牌代理经验",
+    "prompt": "我们做小家电，目标东欧分销商，优先有中国品牌代理经验。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["小家电", "东欧", "分销商"],
+        "excluded": [],
+        "preferred": ["中国品牌代理经验"]
+      }
+    },
+    "notes": "代理经验是偏好。"
+  },
+  {
+    "id": "G049",
+    "category": "供应商/买家混合表达",
+    "prompt": "我们生产包装机械，想找墨西哥食品厂和包装设备供应商，不要维修服务商。",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["包装机械", "墨西哥", "食品厂", "包装设备供应商"],
+        "excluded": ["维修服务商"],
+        "preferred": []
+      }
+    },
+    "notes": "供应商在这里是潜在线索对象，按用户明确表达保留。"
+  },
+  {
+    "id": "G050",
+    "category": "西语市场英文混合",
+    "prompt": "We provide hotel furniture, target Spain and Mexico hotel project contractors, prefer companies with project portfolio.",
+    "expected": {
+      "canStart": true,
+      "missing": [],
+      "icp_content": {
+        "required": ["hotel furniture", "Spain", "Mexico", "hotel project contractors"],
+        "excluded": [],
+        "preferred": ["project portfolio"]
+      }
+    },
+    "notes": "英文混合场景，项目案例作为偏好。"
+  }
+]
